@@ -21,6 +21,7 @@ namespace Wpf
         public PanelExample()
         {
             InitializeComponent();
+            WorldMap.Source = System.IO.Path.Combine(AppContext.BaseDirectory, "Maps", "World.xml");
         }
     }
 

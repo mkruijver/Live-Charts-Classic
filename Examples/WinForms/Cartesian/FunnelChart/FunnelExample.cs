@@ -110,9 +110,9 @@ namespace Winforms.Cartesian.Funnel_Chart
                 }
             });
 
-            var userUri = new Uri(@"Cartesian/FunnelChart/Resources/user.png", UriKind.Relative);
-            var fingerUri = new Uri("Cartesian/FunnelChart/Resources/fingerprint.png", UriKind.Relative);
-            var viewUri = new Uri("Cartesian/FunnelChart/Resources/view.png", UriKind.Relative);
+            var userUri = new Uri(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Cartesian/FunnelChart/Resources/user.png"));
+            var fingerUri = new Uri(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Cartesian/FunnelChart/Resources/fingerprint.png"));
+            var viewUri = new Uri(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Cartesian/FunnelChart/Resources/view.png"));
 
             var ve1 = new VisualElement
             {

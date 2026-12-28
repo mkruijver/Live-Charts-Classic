@@ -8,7 +8,7 @@ namespace Wpf.CartesianChart.Linq
     {
         static DataBase()
         {
-            var reader = new StreamReader(File.OpenRead(@"cities.csv"));
+            using var reader = new StreamReader(Path.Combine(System.AppContext.BaseDirectory, "cities.csv"));
 
             var read = new List<City>();
 

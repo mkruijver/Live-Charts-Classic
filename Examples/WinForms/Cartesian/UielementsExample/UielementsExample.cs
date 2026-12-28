@@ -47,7 +47,7 @@ namespace Winforms.Cartesian.UielementsExample
                     Opacity = 0.6
                 }
             });
-            var uri = new Uri("Cartesian/UielementsExample/warning.png", UriKind.Relative);
+            var uri = new Uri(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Cartesian/UielementsExample/warning.png"));
             cartesianChart1.VisualElements.Add(new VisualElement
             {
                 X = 0.5,

@@ -36,7 +36,7 @@ namespace Winforms.Maps
 
             geoMap1.HeatMap = values;
             geoMap1.LanguagePack = lang;
-            geoMap1.Source = "Maps/World.xml";
+            geoMap1.Source = System.IO.Path.Combine(System.AppContext.BaseDirectory, "Maps", "World.xml");
         }
     }
 }

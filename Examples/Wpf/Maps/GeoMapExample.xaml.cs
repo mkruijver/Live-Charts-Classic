@@ -12,6 +12,7 @@ namespace Wpf.Maps
         public GeoMapExample()
         {
             InitializeComponent();
+            WorldMap.Source = System.IO.Path.Combine(AppContext.BaseDirectory, "Maps", "World.xml");
 
             var r = new Random();
 

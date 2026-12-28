@@ -17,11 +17,11 @@
             In this example we are ploting different types: double, int, decimal and ObservableValue by default the library knows how to plot any primitive numeric type (double, decimal, int, etc...) and some other already defined classes BubblePoint, ObservablePoint and ObservableValue,
             this 3 classes notifies the chart to update automatically when a value changes <LineBreak/>
             You can easly configure your own type,
-            <Hyperlink NavigateUri="http://lvcharts.net/#/examples/v1/genericline-wpf?path=WPF-Generic" RequestNavigate="OnLinkRequest">
+            <Hyperlink NavigateUri="https://github.com/mkruijver/Live-Charts-Classic/blob/master/Examples/Wpf/CartesianChart/ConstantChanges/ConstantChangesChart.xaml.cs" RequestNavigate="OnLinkRequest">
                 here
             </Hyperlink>
             is an example, 
-            <Hyperlink NavigateUri="http://lvcharts.net/#/examples/v1/iocp-wpf?path=WPF-Observable" RequestNavigate="OnLinkRequest">
+            <Hyperlink NavigateUri="https://github.com/mkruijver/Live-Charts-Classic/blob/master/Core/Defaults/ObservableValue.cs" RequestNavigate="OnLinkRequest">
                 this
             </Hyperlink>
             might be useful too.
