@@ -919,6 +919,21 @@ namespace LiveCharts.Wpf.Charts.Base
             if (DataClickCommand != null && DataClickCommand.CanExecute(point)) DataClickCommand.Execute(point);
         }
 
+        private static CustomPopupPlacement[] GetTooltipPlacements(Size popupSize, Size targetSize, Point offset)
+        {
+            // LiveCharts already chose the top-left corner. RelativePoint can anchor
+            // the right edge instead when SystemParameters.MenuDropAlignment is set.
+            // WPF applies the animated offsets before adding these displacements.
+            const PopupPrimaryAxis axis = PopupPrimaryAxis.Horizontal;
+            return new[]
+            {
+                new CustomPopupPlacement(new Point(0, 0), axis),
+                new CustomPopupPlacement(new Point(-popupSize.Width, 0), axis),
+                new CustomPopupPlacement(new Point(0, -popupSize.Height), axis),
+                new CustomPopupPlacement(new Point(-popupSize.Width, -popupSize.Height), axis)
+            };
+        }
+
         private void DataMouseEnter(object sender, EventArgs e)
         {
             TooltipTimeoutTimer.Stop();
@@ -936,7 +951,14 @@ namespace LiveCharts.Wpf.Charts.Base
                 if (DataTooltip.Parent == null)
                 {
                     Panel.SetZIndex(DataTooltip, int.MaxValue);
-                    TooltipContainer = new Popup {AllowsTransparency = true, Placement = PlacementMode.RelativePoint};
+                    TooltipContainer = new Popup
+                    {
+                        AllowsTransparency = true,
+                        Placement = PlacementMode.Custom,
+                        PlacementTarget = Canvas,
+                        PlacementRectangle = new Rect(0, 0, 0, 0),
+                        CustomPopupPlacementCallback = GetTooltipPlacements
+                    };
                     AddToView(TooltipContainer);
                     TooltipContainer.Child = DataTooltip;
                     Canvas.SetTop(DataTooltip, 0d);
