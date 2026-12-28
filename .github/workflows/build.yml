@@ -2,13 +2,24 @@ name: Build and package
 
 on:
   push:
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      attach_existing:
+        description: Attach the original tag build to release v0.9.7.1
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: ${{ !inputs.attach_existing }}
+    outputs:
+      artifact_id: ${{ steps.packages.outputs.artifact-id }}
+      digest: ${{ steps.packages.outputs.artifact-digest }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v6
@@ -41,8 +52,63 @@ jobs:
           }
 
       - name: Upload NuGet packages
+        id: packages
         uses: actions/upload-artifact@v7
         with:
           name: LiveCharts.Classic-${{ github.sha }}
           path: artifacts/packages/*.nupkg
           if-no-files-found: error
+
+  release:
+    needs: build
+    if: >-
+      ${{ !cancelled() && (
+        (github.event_name == 'release' && needs.build.result == 'success') ||
+        (github.event_name == 'workflow_dispatch' && inputs.attach_existing && github.ref == 'refs/heads/master')
+      ) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ github.event.release.tag_name || 'v0.9.7.1' }}
+    steps:
+      - name: Verify release tag and build artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          DIGEST: ${{ needs.build.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+(\.[0-9]+){2,3}$ ]] || { echo "Expected a numeric version tag starting with v"; exit 1; }
+          commit="$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            # Original v0.9.7.1 tag build, run 52311474129. Never rebuild it from master.
+            commit=8c6bdba4c5805a586fe259f6dae7113b38a3e683
+            ARTIFACT_ID=18057620465
+            DIGEST=b4e6dc07381a5854994d4da84c2624fd14eef492a3d1db1e1b9908f02bd53527
+          fi
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" == "$commit" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > packages.zip
+          echo "${DIGEST#sha256:}  packages.zip" | sha256sum --check
+          mkdir packages
+          for id in LiveCharts.Classic LiveCharts.Classic.Wpf LiveCharts.Classic.WinForms; do
+            file="$id.${TAG#v}.nupkg"
+            unzip -p packages.zip "$file" > "packages/$file"
+            unzip -p "packages/$file" "$id.nuspec" | grep -F "commit=\"$commit\"" >/dev/null
+          done
+          sha256sum packages/*.nupkg
+
+      - name: Attest the verified release packages
+        uses: actions/attest@v4
+        with:
+          subject-path: packages/*.nupkg
+          create-storage-record: false
+
+      - name: Attach packages without overwriting existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" packages/*.nupkg --repo "$GITHUB_REPOSITORY"
