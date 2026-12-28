@@ -29,6 +29,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using LiveCharts.Definitions.Series;
 
 namespace LiveCharts.Wpf
 {
@@ -414,6 +415,11 @@ namespace LiveCharts.Wpf
         /// Gets the ChartPoint instance
         /// </summary>
         public ChartPoint ChartPoint { get; set; }
+
+        /// <summary>
+        /// Gets the tooltip group key, or null for an ungrouped series
+        /// </summary>
+        public object Grouping => (ChartPoint?.SeriesView as IGroupedStackedSeriesView)?.Grouping;
     }
 
     /// <summary>
