@@ -1,6 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="../LiveCharts.Classic.props" />
+
   <PropertyGroup>
+    <PackageId>LiveCharts.Classic</PackageId>
+    <Description>Core chart model for the maintenance fork of LiveCharts 0.9.7 targeting .NET 8.</Description>
     <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>LiveCharts</AssemblyName>
     <RootNamespace>LiveCharts</RootNamespace>

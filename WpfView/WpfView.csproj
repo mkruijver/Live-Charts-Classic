@@ -1,6 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="../LiveCharts.Classic.props" />
+
   <PropertyGroup>
+    <PackageId>LiveCharts.Classic.Wpf</PackageId>
+    <Description>Maintenance fork of LiveCharts.Wpf 0.9.7. WPF charts, maps and gauges for .NET 8</Description>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <AssemblyName>LiveCharts.Wpf</AssemblyName>
