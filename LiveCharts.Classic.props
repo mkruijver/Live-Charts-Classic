@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.9.7.1</Version>
+    <Authors>Alberto Rodriguez, LiveCharts contributors, Maarten Kruijver (fork maintainer)</Authors>
+    <RepositoryUrl>https://github.com/mkruijver/Live-Charts-Classic</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE.TXT</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>LiveCharts;charts;WPF;visualization</PackageTags>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)LICENSE.TXT" Pack="true" PackagePath="" />
+    <None Include="$(MSBuildThisFileDirectory)NuGet.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+</Project>
