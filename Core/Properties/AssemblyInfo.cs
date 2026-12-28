@@ -38,4 +38,3 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyFileVersion("0.9.7")]
 
 [assembly: InternalsVisibleTo("LiveCharts.Wpf")]
-[assembly: InternalsVisibleTo("LiveCharts.Uwp")]
