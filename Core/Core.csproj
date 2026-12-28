@@ -2,19 +2,16 @@
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
-    <MinimumVisualStudioVersion>10.0</MinimumVisualStudioVersion>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{D447642C-A85F-4AB0-96D9-C66CFF91AADA}</ProjectGuid>
+    <ProjectGuid>{F261C3D7-6194-4625-9516-044081B06028}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>LiveCharts</RootNamespace>
     <AssemblyName>LiveCharts</AssemblyName>
-    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
-    <ProjectTypeGuids>{786C830F-07A1-408B-BD7F-6EE04809D6DB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <TargetFrameworkProfile>Profile78</TargetFrameworkProfile>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -25,7 +22,8 @@
     <DefineConstants Condition=" '$(TargetFrameworkVersion)' == 'v4.5' ">NET45; DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Debug\LiveCharts.XML</DocumentationFile>
+    <DocumentationFile>bin\Debug\LiveCharts.xml</DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -35,11 +33,19 @@
     <DefineConstants Condition=" '$(TargetFrameworkVersion)' == 'v4.5' ">NET45; TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Release\LiveCharts.XML</DocumentationFile>
+    <DocumentationFile>bin\Release\LiveCharts.xml</DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
-  <PropertyGroup>
-    <DelaySign>false</DelaySign>
-  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="AxisCore.cs" />
     <Compile Include="AxisOrientation.cs" />
@@ -67,6 +73,11 @@
     <Compile Include="DataLabelViewModel.cs" />
     <Compile Include="DateAxisCore.cs" />
     <Compile Include="DateAxisWindow.cs" />
+    <Compile Include="Definitions\Charts\IAxisWindow.cs" />
+    <Compile Include="Definitions\Charts\IWindowAxisView.cs" />
+    <Compile Include="Definitions\Series\IGroupedStackedSeriesView.cs" />
+    <Compile Include="Delegates.cs" />
+    <Compile Include="WindowAxisCore.cs" />
     <Compile Include="DateAxisWindows.cs" />
     <Compile Include="DateSeparatorElementCore.cs" />
     <Compile Include="Defaults\AxisLimits.cs" />
@@ -80,7 +91,6 @@
     <Compile Include="Defaults\ScatterPoint.cs" />
     <Compile Include="Definitions\Charts\IAxisSectionView.cs" />
     <Compile Include="Definitions\Charts\IAxisView.cs" />
-    <Compile Include="Definitions\Charts\IAxisWindow.cs" />
     <Compile Include="Definitions\Charts\ICartesianChart.cs" />
     <Compile Include="Definitions\Charts\ICartesianVisualElement.cs" />
     <Compile Include="Definitions\Charts\IChartView.cs" />
@@ -89,7 +99,6 @@
     <Compile Include="Definitions\Charts\IPieChart.cs" />
     <Compile Include="Definitions\Charts\ISeparatorElementView.cs" />
     <Compile Include="Definitions\Charts\ISeparatorView.cs" />
-    <Compile Include="Definitions\Charts\IWindowAxisView.cs" />
     <Compile Include="Definitions\Points\IBezierPointView.cs" />
     <Compile Include="Definitions\Points\IChartPointView.cs" />
     <Compile Include="Definitions\Points\IHeatPointView.cs" />
@@ -98,15 +107,14 @@
     <Compile Include="Definitions\Points\IRectanglePointView.cs" />
     <Compile Include="Definitions\Points\IScatterPointView.cs" />
     <Compile Include="Definitions\Points\IStepPointView.cs" />
-    <Compile Include="Definitions\Series\IAreaPoint.cs" />
     <Compile Include="Definitions\Series\ICartesianSeries.cs" />
     <Compile Include="Definitions\Series\IColumnSeriesView.cs" />
     <Compile Include="Definitions\Series\IFinancialSeriesView.cs" />
-    <Compile Include="Definitions\Series\IGroupedStackedSeriesView.cs" />
     <Compile Include="Definitions\Series\IHeatSeriesView.cs" />
     <Compile Include="Definitions\Series\ILineSeriesView.cs" />
     <Compile Include="Definitions\Series\IPieSeries.cs" />
     <Compile Include="Definitions\Series\IPieSeriesView.cs" />
+    <Compile Include="Definitions\Series\IAreaPoint.cs" />
     <Compile Include="Definitions\Series\IRowSeriesView.cs" />
     <Compile Include="Definitions\Series\IScatterSeriesView.cs" />
     <Compile Include="Definitions\Series\ISeriesView.cs" />
@@ -115,7 +123,6 @@
     <Compile Include="Definitions\Series\IStackedRowSeriesView.cs" />
     <Compile Include="Definitions\Series\IStackModelableSeriesView.cs" />
     <Compile Include="Definitions\Series\IVerticalStackedAreaSeriesView.cs" />
-    <Compile Include="Delegates.cs" />
     <Compile Include="Dtos\BezierData.cs" />
     <Compile Include="Dtos\CoreColor.cs" />
     <Compile Include="Dtos\CoreGradientStop.cs" />
@@ -133,13 +140,13 @@
     <Compile Include="Helpers\Extentions.cs" />
     <Compile Include="Helpers\LiveChartsException.cs" />
     <Compile Include="Helpers\NoisyCollection.cs" />
+    <Compile Include="PeriodUnits.cs" />
     <Compile Include="IChartValues.cs" />
     <Compile Include="IObservableChartPoint.cs" />
     <Compile Include="LegendLocation.cs" />
     <Compile Include="LogarithmicAxisCore.cs" />
     <Compile Include="Maps\MapData.cs" />
     <Compile Include="PanningOptions.cs" />
-    <Compile Include="PeriodUnits.cs" />
     <Compile Include="PieLabelPosition.cs" />
     <Compile Include="PointTracker.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -168,10 +175,9 @@
     <Compile Include="TooltipSelectionMode.cs" />
     <Compile Include="UpdaterState.cs" />
     <Compile Include="VisualElementsCollection.cs" />
-    <Compile Include="WindowAxisCore.cs" />
     <Compile Include="ZoomingOptions.cs" />
   </ItemGroup>
-  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
