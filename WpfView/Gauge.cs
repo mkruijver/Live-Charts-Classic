@@ -380,7 +380,7 @@ namespace LiveCharts.Wpf
         {
             if (!IsChartInitialized) return;
 
-            Func<double, string> defFormatter = x => x.ToString(CultureInfo.InvariantCulture);
+            Func<double, string> defFormatter = x => x.ToString("G15", CultureInfo.InvariantCulture);
 
             var completed = (Value - From) / (To - From);
 

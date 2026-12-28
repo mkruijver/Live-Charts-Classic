@@ -237,7 +237,7 @@ namespace LiveCharts.Wpf
             SetCurrentValue(DecreaseBrushProperty, new SolidColorBrush(Color.FromRgb(238, 83, 80)));
 
             Func<ChartPoint, string> defaultLabel = x =>
-                string.Format("O: {0}, H: {1}, L: {2} C: {3}", x.Open, x.High, x.Low, x.Close);
+                $"O: {x.Open:G15}, H: {x.High:G15}, L: {x.Low:G15} C: {x.Close:G15}";
             SetCurrentValue(LabelPointProperty, defaultLabel);
 
             DefaultFillOpacity = 1;

@@ -74,7 +74,7 @@ namespace LiveCharts.Wpf
 
             SetCurrentValue(AnimationsSpeedProperty, TimeSpan.FromMilliseconds(500));
             SetCurrentValue(TicksForegroundProperty, new SolidColorBrush(Color.FromRgb(210, 210, 210)));
-            Func<double, string> defaultFormatter = x => x.ToString(CultureInfo.InvariantCulture);
+            Func<double, string> defaultFormatter = x => x.ToString("G15", CultureInfo.InvariantCulture);
             SetCurrentValue(LabelFormatterProperty, defaultFormatter);
             SetCurrentValue(LabelsEffectProperty,
                 new DropShadowEffect {ShadowDepth = 2, RenderingBias = RenderingBias.Performance});

@@ -241,8 +241,8 @@ namespace LiveCharts.Wpf
                 {
                     Model.Chart.View.AddToView(ColorRangeControl);
                 }
-                var max = ColorRangeControl.SetMax(ActualValues.GetTracker(this).WLimit.Max.ToString(CultureInfo.InvariantCulture));
-                var min = ColorRangeControl.SetMin(ActualValues.GetTracker(this).WLimit.Min.ToString(CultureInfo.InvariantCulture));
+                var max = ColorRangeControl.SetMax(ActualValues.GetTracker(this).WLimit.Max.ToString("G15", CultureInfo.InvariantCulture));
+                var min = ColorRangeControl.SetMin(ActualValues.GetTracker(this).WLimit.Min.ToString("G15", CultureInfo.InvariantCulture));
 
                 var m = max > min ? max : min;
 
@@ -284,7 +284,7 @@ namespace LiveCharts.Wpf
             SetCurrentValue(DrawsHeatRangeProperty, true);
             SetCurrentValue(GradientStopCollectionProperty, new GradientStopCollection());
 
-            Func<ChartPoint, string> defaultLabel = x => x.Weight.ToString(CultureInfo.InvariantCulture);
+            Func<ChartPoint, string> defaultLabel = x => x.Weight.ToString("G15", CultureInfo.InvariantCulture);
             SetCurrentValue(LabelPointProperty, defaultLabel);
 
             DefaultFillOpacity = 0.4;

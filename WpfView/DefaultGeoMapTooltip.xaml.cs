@@ -137,7 +137,7 @@ namespace LiveCharts.Wpf
         /// </returns>
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {
-            Func<double, string> defF = x => x.ToString(CultureInfo.InvariantCulture);
+            Func<double, string> defF = x => x.ToString("G15", CultureInfo.InvariantCulture);
             var f = values[1] as Func<double, string> ?? defF;
             return f(values[0] as double? ?? 0);
         }

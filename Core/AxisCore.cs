@@ -524,8 +524,9 @@ namespace LiveCharts
         {
             if (Labels == null)
             {
+                // Use the .NET Framework default of 15 significant digits for numeric labels
                 return LabelFormatter == null
-                    ? x.ToString(CultureInfo.InvariantCulture)
+                    ? x.ToString("G15", CultureInfo.InvariantCulture)
                     : LabelFormatter(x);
             }
 
