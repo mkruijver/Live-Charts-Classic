@@ -1,0 +1,48 @@
+name: Build and package
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # The .slnx solution needs a newer SDK. Projects still target .NET 8.
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore LiveCharts.Classic.slnx
+
+      - name: Build libraries and examples
+        run: dotnet build LiveCharts.Classic.slnx -c Release --no-restore
+
+      - name: Pack libraries
+        run: dotnet pack LiveCharts.Classic.slnx -c Release --no-build
+
+      - name: Verify package set
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content LiveCharts.Classic.props -Raw
+          $version = $props.Project.PropertyGroup.Version
+          foreach ($id in 'LiveCharts.Classic', 'LiveCharts.Classic.Wpf', 'LiveCharts.Classic.WinForms') {
+            if (-not (Test-Path "artifacts/packages/$id.$version.nupkg")) {
+              throw "Missing package $id.$version.nupkg"
+            }
+          }
+
+      - name: Upload NuGet packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: LiveCharts.Classic-${{ github.sha }}
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
