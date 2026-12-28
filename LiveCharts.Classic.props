@@ -7,7 +7,7 @@
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <PackageLicenseFile>LICENSE.TXT</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageTags>LiveCharts;charts;WPF;visualization</PackageTags>
+    <PackageTags>LiveCharts;charts;WPF;WinForms;visualization</PackageTags>
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
@@ -15,6 +15,6 @@
 
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)LICENSE.TXT" Pack="true" PackagePath="" />
-    <None Include="$(MSBuildThisFileDirectory)NuGet.md" Pack="true" PackagePath="README.md" />
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="" />  
   </ItemGroup>
 </Project>
