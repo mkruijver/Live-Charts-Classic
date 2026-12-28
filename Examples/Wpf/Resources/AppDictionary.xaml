@@ -9,7 +9,6 @@
     <system:Double x:Key="ContentFontSize">13</system:Double>
 
     <Style x:Key="Card" TargetType="Border">
-        <Setter Property="Effect" Value="{StaticResource CardShadow}"></Setter>
         <Setter Property="Background" Value="White"></Setter>
         <Setter Property="CornerRadius" Value="2"></Setter>
         <Setter Property="Width" Value="250"></Setter>
@@ -23,7 +22,6 @@
         <Setter Property="Background" Value="#1565C0"></Setter>
         <Setter Property="Foreground" Value="White"></Setter>
         <Setter Property="Padding" Value="20 10"></Setter>
-        <Setter Property="Effect" Value="{StaticResource CardShadow}"></Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="#145EB3"></Setter>

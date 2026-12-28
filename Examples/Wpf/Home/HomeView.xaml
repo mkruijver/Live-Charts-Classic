@@ -35,7 +35,7 @@
             <ColumnDefinition Width="300" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Effect="{StaticResource CardShadow}" Background="White">
+        <Border Grid.Column="0" Background="White">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"></RowDefinition>
@@ -43,7 +43,7 @@
                     <RowDefinition Height="*"></RowDefinition>
                 </Grid.RowDefinitions>
                 <TextBlock Style="{StaticResource H5}" Opacity="{StaticResource SecondaryTextOpacity}" Padding="10 20 10 5">Select any of the following examples</TextBlock>
-                <Border Grid.Row="1" Background="#4E303030" Height="30" CornerRadius="12" Margin="15 5" BorderThickness="0" Effect="{StaticResource CardShadow}">
+                <Border Grid.Row="1" Background="#4E303030" Height="30" CornerRadius="12" Margin="15 5" BorderThickness="0">
                     <StackPanel Orientation="Horizontal">
                         <!--
                         Icon made by Madebyoliver (http://www.flaticon.es/autores/madebyoliver)
@@ -93,7 +93,7 @@
                     </DockPanel>
                 </Border>
                 <Border Grid.Row="1" Margin="25" Background="White" CornerRadius="3"
-                    Effect="{StaticResource CardShadow}" Padding="8"
+                    Padding="8"
                     BorderThickness="1" BorderBrush="#EBEBEB">
                     <ContentPresenter  Content="{Binding Content}"/>
                 </Border>
