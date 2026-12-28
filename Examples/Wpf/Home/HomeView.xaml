@@ -13,6 +13,7 @@
         WindowTitleBrush="White"
         NonActiveWindowTitleBrush="White"
         TitleForeground="#303030"
+        OverrideDefaultWindowCommandsBrush="#303030"              
         TitleCharacterCasing="Normal"
         BorderBrush="#151516"
         GlowColor="Black"
@@ -20,6 +21,7 @@
         MinWidth="900"
         Name="Window" 
         Background="WhiteSmoke">
+    
     <controls:MetroWindow.IconTemplate>
         <DataTemplate>
             <Image Source="../Resources/LiveChartsLogo.png" Margin="10 0" Stretch="None" />
