@@ -9,6 +9,8 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>LiveCharts;charts;WPF;visualization</PackageTags>
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages</PackageOutputPath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
