@@ -2,4 +2,8 @@
   <Project Path="Core/Core.csproj" />
   <Project Path="WinFormsView/WinFormsView.csproj" />
   <Project Path="WpfView/WpfView.csproj" />
+  <Folder Name="/Examples/">
+    <Project Path="Examples/Wpf/Wpf.csproj" />
+    <Project Path="Examples/WinForms/Winforms.csproj" />
+  </Folder>
 </Solution>

@@ -116,7 +116,7 @@
             </lvc:CartesianChart>
         </Grid>
         <lvc:GeoMap Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="10" Background="Transparent"
-                    HeatMap="{Binding GeoValues}" Source="Maps/World.xml" />
+                    HeatMap="{Binding GeoValues}" x:Name="WorldMap" />
     </Grid>
 </UserControl>
 
